@@ -1,0 +1,23 @@
+baseURL = "https://azure-crystal.com/"
+title = "S 的精緻務實實驗室"
+languageCode = "zh-tw"
+defaultContentLanguage = "zh-tw"
+enableRobotsTXT = true
+buildFuture = false
+
+[params]
+  slogan = "買少一點，買好一點"
+  description = "40+ 工程師，用做產品的標準過日子。只分享實測與避雷，不賣東西。"
+  facebook = "https://www.facebook.com/Squietlab"
+  instagram = "https://www.instagram.com/squietlab/"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
