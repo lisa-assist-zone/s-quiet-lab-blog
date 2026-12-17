@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>S 的精緻務實實驗室</title><link>https://azure-crystal.com/</link><description>Recent content on S 的精緻務實實驗室</description><generator>Hugo</generator><language>zh-tw</language><lastBuildDate>Thu, 17 Dec 2026 12:15:00 +0800</lastBuildDate><atom:link href="https://azure-crystal.com/index.xml" rel="self" type="application/rss+xml"/><item><title>買東西之前，我先算「單次使用成本」</title><link>https://azure-crystal.com/posts/cost-per-use/</link><pubDate>Thu, 17 Dec 2026 12:15:00 +0800</pubDate><guid>https://azure-crystal.com/posts/cost-per-use/</guid><description>&lt;p>買東西之前，我先算「單次使用成本」，很多東西算完就不想買了。&lt;/p>
+&lt;p>以前我買東西看的是價格標籤，現在看的是另一個數字：&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>單次使用成本 ＝ 價格 ÷ 預計使用次數&lt;/strong>&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="示範算法換成你自己的數字">示範算法（換成你自己的數字）&lt;/h2>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>&lt;/th>
+ &lt;th>價格&lt;/th>
+ &lt;th>使用次數&lt;/th>
+ &lt;th>單次成本&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>鞋 A&lt;/td>
+ &lt;td>3,000 元&lt;/td>
+ &lt;td>每週穿 3 次、穿兩年，約 300 次&lt;/td>
+ &lt;td>&lt;strong>10 元&lt;/strong>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>鞋 B&lt;/td>
+ &lt;td>1,200 元&lt;/td>
+ &lt;td>穿兩個月就開口笑，約 25 次&lt;/td>
+ &lt;td>&lt;strong>48 元&lt;/strong>&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>便宜的那雙，其實貴了快五倍。（這是示範算法，不是我的實測；把你的價格和次數代進去，答案可能完全不同。）&lt;/p>
+&lt;div class="calc">
+ &lt;h3>單次使用成本試算&lt;/h3>
+ &lt;div class="row">
+ &lt;div>
+ &lt;label>選項 A 價格（元）&lt;/label>
+ &lt;input type="number" id="pa" value="3000" min="0">
+ &lt;label>選項 A 預計使用次數&lt;/label>
+ &lt;input type="number" id="na" value="300" min="1">
+ &lt;/div>
+ &lt;div>
+ &lt;label>選項 B 價格（元）&lt;/label>
+ &lt;input type="number" id="pb" value="1200" min="0">
+ &lt;label>選項 B 預計使用次數&lt;/label>
+ &lt;input type="number" id="nb" value="25" min="1">
+ &lt;/div>
+ &lt;/div>
+ &lt;p class="result" id="calc-result">&lt;/p>
+&lt;/div>
+&lt;script>
+(function(){
+ var ids=["pa","na","pb","nb"];
+ function fmt(x){return x.toLocaleString("zh-TW",{maximumFractionDigits:1});}
+ function calc(){
+ var pa=+document.getElementById("pa").value||0, na=Math.max(1,+document.getElementById("na").value||1);
+ var pb=+document.getElementById("pb").value||0, nb=Math.max(1,+document.getElementById("nb").value||1);
+ var ca=pa/na, cb=pb/nb;
+ var winner = ca===cb ? "兩邊單次成本相同" : (ca&lt;cb ? "A 的單次成本較低" : "B 的單次成本較低");
+ document.getElementById("calc-result").textContent = "A：每次 "+fmt(ca)+" 元｜B：每次 "+fmt(cb)+" 元 → "+winner;
+ }
+ ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+ calc();
+})();
+&lt;/script>
+
+&lt;h2 id="刷卡前三個問題">刷卡前三個問題&lt;/h2>
+&lt;ol>
+&lt;li>&lt;strong>我一週會用幾次？&lt;/strong>&lt;/li>
+&lt;li>&lt;strong>它能用多久，材質和做工撐得住嗎？&lt;/strong>&lt;/li>
+&lt;li>&lt;strong>如果明天壞掉，我會修還是會丟？&lt;/strong>&lt;/li>
+&lt;/ol>
+&lt;p>三個答案都清楚，單次成本算得出來，才刷卡。&lt;/p></description></item><item><title>平日只睡五小時出頭，我來修它：七天睡眠實驗</title><link>https://azure-crystal.com/posts/sleep-experiment/</link><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate><guid>https://azure-crystal.com/posts/sleep-experiment/</guid><description>&lt;p>平日只睡五小時出頭，已經很久了。從 12/14 晚開始，我來修它，數字全公開。&lt;/p>
+&lt;h2 id="基線先量測不靠感覺">基線：先量測，不靠感覺&lt;/h2>
+&lt;p>全部是手錶紀錄。我平日 05:50 起床，實驗開始前四晚的實際睡眠是：&lt;/p>
+&lt;p>&lt;img src="https://azure-crystal.com/images/sleep-baseline-chart.svg" alt="我的睡眠基線：最近四晚">&lt;/p>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>日期&lt;/th>
+ &lt;th>實際睡眠&lt;/th>
+ &lt;th>醒幾次&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>12/11（週五）&lt;/td>
+ &lt;td>5 小時 2 分&lt;/td>
+ &lt;td>2&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>12/12（週六）&lt;/td>
+ &lt;td>5 小時 19 分&lt;/td>
+ &lt;td>5&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>12/13（週日）&lt;/td>
+ &lt;td>6 小時 21 分&lt;/td>
+ &lt;td>5&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>12/14（週一）&lt;/td>
+ &lt;td>5 小時 17 分&lt;/td>
+ &lt;td>3&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>四晚平均實際睡眠約 5 小時 30 分，平均醒約 4 次。四晚上床時間落在 00:25 到 01:25。平日兩晚只有 5 小時 2 分和 5 小時 17 分，離我想要的 6.5 小時還差約 1 小時 20 分；週末睡晚一點才補到 6 小時 21 分，還是醒 5 次。問題很清楚：不是睡不著，是太晚躺下，平日又不能靠睡晚補回來。&lt;/p>
+&lt;h2 id="實驗設計一次只改一個變數">實驗設計：一次只改一個變數&lt;/h2>
+&lt;p>工程師修問題的順序是：先量測，再一次只改一個變數。所以第一個實驗只改上床時間，其他都不動：&lt;/p>
+&lt;ul>
+&lt;li>23:50 開始收尾，00:00 前上床&lt;/li>
+&lt;li>起床一樣 05:50&lt;/li>
+&lt;li>連續記錄七天，每天公開四個數字：上床時間、實際睡眠、醒幾次、早上清醒程度幾分&lt;/li>
+&lt;/ul>
+&lt;h2 id="進行中紀錄每日更新">進行中紀錄（每日更新）&lt;/h2>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>晚次&lt;/th>
+ &lt;th>上床&lt;/th>
+ &lt;th>實際睡眠&lt;/th>
+ &lt;th>醒幾次&lt;/th>
+ &lt;th>起床&lt;/th>
+ &lt;th>備註&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>第 1 晚（12/14）&lt;/td>
+ &lt;td>00:07&lt;/td>
+ &lt;td>5 小時 5 分&lt;/td>
+ &lt;td>5&lt;/td>
+ &lt;td>05:46&lt;/td>
+ &lt;td>離 00:00 目標差 7 分鐘&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 2 晚（12/15）&lt;/td>
+ &lt;td>23:31&lt;/td>
+ &lt;td>約 4 小時 55 分&lt;/td>
+ &lt;td>1&lt;/td>
+ &lt;td>05:50&lt;/td>
+ &lt;td>紀錄只有未分類睡眠時長、無深睡/REM 明細，實際睡眠可能微修，結果篇以完整紀錄結算&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 3 晚（12/16）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 4 晚（12/17）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 5 晚（12/18）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 6 晚（12/19）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 7 晚（12/20）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>七天後（12/21）我把完整數字貼出來：平均睡多久、醒幾次、清醒程度有沒有變。如果沒進步，我也會照實寫，不挑好看的數字。&lt;/p></description></item><item><title>關於 S：凌晨一點，廚房還留著一盞燈</title><link>https://azure-crystal.com/about/</link><pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate><guid>https://azure-crystal.com/about/</guid><description>&lt;p>那天凌晨一點，我輕輕關上家門。家人都睡了，廚房留著一盞燈，桌上的茶已經涼了。我站在燈下，沒有馬上進房間——那種安靜有一點溫暖，也有一點說不上來的悶。&lt;/p>
+&lt;p>先自我介紹：我是 S，40 多歲，以前在竹科當工程師。以前在產線，我能為一個良率數字 debug 到半夜，把問題追到小數點後兩位；可回到家，我的睡眠、廚房和時間，卻像全是沒人修的 bug。睡不好、半夜一直醒；廚房東西越買越多，煮一餐還是手忙腳亂；東西買了一堆，真正用到的沒幾樣；自己的時間被切得零零碎碎，連安靜喝杯咖啡都是奢侈。&lt;/p>
+&lt;p>那晚我想通一件事：我修了這麼多年別人的系統，卻沒認真修過自己的生活。日子不是只能將就，只是我一直沒有用對方法面對它。&lt;/p>
+&lt;p>於是我決定從睡眠開始，一項一項量測、試錯、驗證，把有效的方法固定下來。試下來才發現，大多數問題都有解，而且解法通常不是買更貴的東西，是把系統調對。&lt;/p>
+&lt;p>所以有了「S 的精緻務實實驗室」。我會固定寫六個主題：&lt;/p>
+&lt;ol>
+&lt;li>&lt;strong>廚房與餐桌&lt;/strong>：好吃、省時、動線順的家常解法。&lt;/li>
+&lt;li>&lt;strong>睡眠與臥室&lt;/strong>：我正在實測怎麼把睡眠時間拉長、半夜少醒幾次，數字都會公開。&lt;/li>
+&lt;li>&lt;strong>收納與家事系統&lt;/strong>：讓家自己維持整齊，而不是靠誰一直收。&lt;/li>
+&lt;li>&lt;strong>家人的健康投資&lt;/strong>：不談療效，只談習慣、選購方法和錢花在哪裡最值得。&lt;/li>
+&lt;li>&lt;strong>Me Time&lt;/strong>：有家庭之後，怎麼把屬於自己的時間拿回來。&lt;/li>
+&lt;li>&lt;strong>消費避雷實驗室&lt;/strong>：買東西之前先算清楚——材質、成本、使用次數，值不值得，算給你看。&lt;/li>
+&lt;/ol>
+&lt;p>原則先講清楚，免得之後誤會：這裡不賣東西，只分享實測與避雷。每一篇我都會附上實際試過的數字或方法，不寫「用了很有感」這種沒辦法驗證的話。健康只談生活習慣，不談療效。本人不露臉，孩子的正臉也不出現；實測內容用真實照片，情境圖會標註示意。&lt;/p>
+&lt;p>我的信念只有一句：Buy less, but better. 買少一點，買好一點。時間比金錢貴，健康是資產，家是我們最該認真經營的專案。&lt;/p>
+&lt;p>如果你也是那種「想把日子過好，但不想被消費牽著走」的人，歡迎追蹤，我們一起把生活 debug 到順暢為止。&lt;/p>
+&lt;p>最後想問問大家：你現在最想先修好生活裡的哪一件事？睡眠、廚房、收納，還是自己的時間？留言告訴我，我下一篇就從最多人選的開始寫。&lt;/p></description></item></channel></rss>
