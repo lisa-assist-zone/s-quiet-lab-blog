@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>消費避雷實驗室 on S 的精緻務實實驗室</title><link>https://azure-crystal.com/categories/%E6%B6%88%E8%B2%BB%E9%81%BF%E9%9B%B7%E5%AF%A6%E9%A9%97%E5%AE%A4/</link><description>Recent content in 消費避雷實驗室 on S 的精緻務實實驗室</description><generator>Hugo</generator><language>zh-tw</language><lastBuildDate>Thu, 17 Dec 2026 12:15:00 +0800</lastBuildDate><atom:link href="https://azure-crystal.com/categories/%E6%B6%88%E8%B2%BB%E9%81%BF%E9%9B%B7%E5%AF%A6%E9%A9%97%E5%AE%A4/index.xml" rel="self" type="application/rss+xml"/><item><title>買東西之前，我先算「單次使用成本」</title><link>https://azure-crystal.com/posts/cost-per-use/</link><pubDate>Thu, 17 Dec 2026 12:15:00 +0800</pubDate><guid>https://azure-crystal.com/posts/cost-per-use/</guid><description>&lt;p>買東西之前，我先算「單次使用成本」，很多東西算完就不想買了。&lt;/p>
+&lt;p>以前我買東西看的是價格標籤，現在看的是另一個數字：&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>單次使用成本 ＝ 價格 ÷ 預計使用次數&lt;/strong>&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="示範算法換成你自己的數字">示範算法（換成你自己的數字）&lt;/h2>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>&lt;/th>
+ &lt;th>價格&lt;/th>
+ &lt;th>使用次數&lt;/th>
+ &lt;th>單次成本&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>鞋 A&lt;/td>
+ &lt;td>3,000 元&lt;/td>
+ &lt;td>每週穿 3 次、穿兩年，約 300 次&lt;/td>
+ &lt;td>&lt;strong>10 元&lt;/strong>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>鞋 B&lt;/td>
+ &lt;td>1,200 元&lt;/td>
+ &lt;td>穿兩個月就開口笑，約 25 次&lt;/td>
+ &lt;td>&lt;strong>48 元&lt;/strong>&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>便宜的那雙，其實貴了快五倍。（這是示範算法，不是我的實測；把你的價格和次數代進去，答案可能完全不同。）&lt;/p>
+&lt;div class="calc">
+ &lt;h3>單次使用成本試算&lt;/h3>
+ &lt;div class="row">
+ &lt;div>
+ &lt;label>選項 A 價格（元）&lt;/label>
+ &lt;input type="number" id="pa" value="3000" min="0">
+ &lt;label>選項 A 預計使用次數&lt;/label>
+ &lt;input type="number" id="na" value="300" min="1">
+ &lt;/div>
+ &lt;div>
+ &lt;label>選項 B 價格（元）&lt;/label>
+ &lt;input type="number" id="pb" value="1200" min="0">
+ &lt;label>選項 B 預計使用次數&lt;/label>
+ &lt;input type="number" id="nb" value="25" min="1">
+ &lt;/div>
+ &lt;/div>
+ &lt;p class="result" id="calc-result">&lt;/p>
+&lt;/div>
+&lt;script>
+(function(){
+ var ids=["pa","na","pb","nb"];
+ function fmt(x){return x.toLocaleString("zh-TW",{maximumFractionDigits:1});}
+ function calc(){
+ var pa=+document.getElementById("pa").value||0, na=Math.max(1,+document.getElementById("na").value||1);
+ var pb=+document.getElementById("pb").value||0, nb=Math.max(1,+document.getElementById("nb").value||1);
+ var ca=pa/na, cb=pb/nb;
+ var winner = ca===cb ? "兩邊單次成本相同" : (ca&lt;cb ? "A 的單次成本較低" : "B 的單次成本較低");
+ document.getElementById("calc-result").textContent = "A：每次 "+fmt(ca)+" 元｜B：每次 "+fmt(cb)+" 元 → "+winner;
+ }
+ ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+ calc();
+})();
+&lt;/script>
+
+&lt;h2 id="刷卡前三個問題">刷卡前三個問題&lt;/h2>
+&lt;ol>
+&lt;li>&lt;strong>我一週會用幾次？&lt;/strong>&lt;/li>
+&lt;li>&lt;strong>它能用多久，材質和做工撐得住嗎？&lt;/strong>&lt;/li>
+&lt;li>&lt;strong>如果明天壞掉，我會修還是會丟？&lt;/strong>&lt;/li>
+&lt;/ol>
+&lt;p>三個答案都清楚，單次成本算得出來，才刷卡。&lt;/p></description></item></channel></rss>
