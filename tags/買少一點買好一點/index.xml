@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>買少一點買好一點 on S 的精緻務實實驗室</title><link>https://azure-crystal.com/tags/%E8%B2%B7%E5%B0%91%E4%B8%80%E9%BB%9E%E8%B2%B7%E5%A5%BD%E4%B8%80%E9%BB%9E/</link><description>Recent content in 買少一點買好一點 on S 的精緻務實實驗室</description><generator>Hugo</generator><language>zh-tw</language><lastBuildDate>Thu, 17 Dec 2026 12:15:00 +0800</lastBuildDate><atom:link href="https://azure-crystal.com/tags/%E8%B2%B7%E5%B0%91%E4%B8%80%E9%BB%9E%E8%B2%B7%E5%A5%BD%E4%B8%80%E9%BB%9E/index.xml" rel="self" type="application/rss+xml"/><item><title>買東西之前，我先算「單次使用成本」</title><link>https://azure-crystal.com/posts/cost-per-use/</link><pubDate>Thu, 17 Dec 2026 12:15:00 +0800</pubDate><guid>https://azure-crystal.com/posts/cost-per-use/</guid><description>&lt;p>買東西之前，我先算「單次使用成本」，很多東西算完就不想買了。&lt;/p>
+&lt;p>以前我買東西看的是價格標籤，現在看的是另一個數字：&lt;/p>
+&lt;blockquote>
+&lt;p>&lt;strong>單次使用成本 ＝ 價格 ÷ 預計使用次數&lt;/strong>&lt;/p>
+&lt;/blockquote>
+&lt;h2 id="示範算法換成你自己的數字">示範算法（換成你自己的數字）&lt;/h2>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>&lt;/th>
+ &lt;th>價格&lt;/th>
+ &lt;th>使用次數&lt;/th>
+ &lt;th>單次成本&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>鞋 A&lt;/td>
+ &lt;td>3,000 元&lt;/td>
+ &lt;td>每週穿 3 次、穿兩年，約 300 次&lt;/td>
+ &lt;td>&lt;strong>10 元&lt;/strong>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>鞋 B&lt;/td>
+ &lt;td>1,200 元&lt;/td>
+ &lt;td>穿兩個月就開口笑，約 25 次&lt;/td>
+ &lt;td>&lt;strong>48 元&lt;/strong>&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>便宜的那雙，其實貴了快五倍。（這是示範算法，不是我的實測；把你的價格和次數代進去，答案可能完全不同。）&lt;/p>
+&lt;div class="calc">
+ &lt;h3>單次使用成本試算&lt;/h3>
+ &lt;div class="row">
+ &lt;div>
+ &lt;label>選項 A 價格（元）&lt;/label>
+ &lt;input type="number" id="pa" value="3000" min="0">
+ &lt;label>選項 A 預計使用次數&lt;/label>
+ &lt;input type="number" id="na" value="300" min="1">
+ &lt;/div>
+ &lt;div>
+ &lt;label>選項 B 價格（元）&lt;/label>
+ &lt;input type="number" id="pb" value="1200" min="0">
+ &lt;label>選項 B 預計使用次數&lt;/label>
+ &lt;input type="number" id="nb" value="25" min="1">
+ &lt;/div>
+ &lt;/div>
+ &lt;p class="result" id="calc-result">&lt;/p>
+&lt;/div>
+&lt;script>
+(function(){
+ var ids=["pa","na","pb","nb"];
+ function fmt(x){return x.toLocaleString("zh-TW",{maximumFractionDigits:1});}
+ function calc(){
+ var pa=+document.getElementById("pa").value||0, na=Math.max(1,+document.getElementById("na").value||1);
+ var pb=+document.getElementById("pb").value||0, nb=Math.max(1,+document.getElementById("nb").value||1);
+ var ca=pa/na, cb=pb/nb;
+ var winner = ca===cb ? "兩邊單次成本相同" : (ca&lt;cb ? "A 的單次成本較低" : "B 的單次成本較低");
+ document.getElementById("calc-result").textContent = "A：每次 "+fmt(ca)+" 元｜B：每次 "+fmt(cb)+" 元 → "+winner;
+ }
+ ids.forEach(function(id){document.getElementById(id).addEventListener("input",calc);});
+ calc();
+})();
+&lt;/script>
+
+&lt;h2 id="刷卡前三個問題">刷卡前三個問題&lt;/h2>
+&lt;ol>
+&lt;li>&lt;strong>我一週會用幾次？&lt;/strong>&lt;/li>
+&lt;li>&lt;strong>它能用多久，材質和做工撐得住嗎？&lt;/strong>&lt;/li>
+&lt;li>&lt;strong>如果明天壞掉，我會修還是會丟？&lt;/strong>&lt;/li>
+&lt;/ol>
+&lt;p>三個答案都清楚，單次成本算得出來，才刷卡。&lt;/p></description></item><item><title>平日只睡五小時出頭，我來修它：七天睡眠實驗</title><link>https://azure-crystal.com/posts/sleep-experiment/</link><pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate><guid>https://azure-crystal.com/posts/sleep-experiment/</guid><description>&lt;p>平日只睡五小時出頭，已經很久了。從 12/14 晚開始，我來修它，數字全公開。&lt;/p>
+&lt;h2 id="基線先量測不靠感覺">基線：先量測，不靠感覺&lt;/h2>
+&lt;p>全部是手錶紀錄。我平日 05:50 起床，實驗開始前四晚的實際睡眠是：&lt;/p>
+&lt;p>&lt;img src="https://azure-crystal.com/images/sleep-baseline-chart.svg" alt="我的睡眠基線：最近四晚">&lt;/p>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>日期&lt;/th>
+ &lt;th>實際睡眠&lt;/th>
+ &lt;th>醒幾次&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>12/11（週五）&lt;/td>
+ &lt;td>5 小時 2 分&lt;/td>
+ &lt;td>2&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>12/12（週六）&lt;/td>
+ &lt;td>5 小時 19 分&lt;/td>
+ &lt;td>5&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>12/13（週日）&lt;/td>
+ &lt;td>6 小時 21 分&lt;/td>
+ &lt;td>5&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>12/14（週一）&lt;/td>
+ &lt;td>5 小時 17 分&lt;/td>
+ &lt;td>3&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>四晚平均實際睡眠約 5 小時 30 分，平均醒約 4 次。四晚上床時間落在 00:25 到 01:25。平日兩晚只有 5 小時 2 分和 5 小時 17 分，離我想要的 6.5 小時還差約 1 小時 20 分；週末睡晚一點才補到 6 小時 21 分，還是醒 5 次。問題很清楚：不是睡不著，是太晚躺下，平日又不能靠睡晚補回來。&lt;/p>
+&lt;h2 id="實驗設計一次只改一個變數">實驗設計：一次只改一個變數&lt;/h2>
+&lt;p>工程師修問題的順序是：先量測，再一次只改一個變數。所以第一個實驗只改上床時間，其他都不動：&lt;/p>
+&lt;ul>
+&lt;li>23:50 開始收尾，00:00 前上床&lt;/li>
+&lt;li>起床一樣 05:50&lt;/li>
+&lt;li>連續記錄七天，每天公開四個數字：上床時間、實際睡眠、醒幾次、早上清醒程度幾分&lt;/li>
+&lt;/ul>
+&lt;h2 id="進行中紀錄每日更新">進行中紀錄（每日更新）&lt;/h2>
+&lt;table>
+ &lt;thead>
+ &lt;tr>
+ &lt;th>晚次&lt;/th>
+ &lt;th>上床&lt;/th>
+ &lt;th>實際睡眠&lt;/th>
+ &lt;th>醒幾次&lt;/th>
+ &lt;th>起床&lt;/th>
+ &lt;th>備註&lt;/th>
+ &lt;/tr>
+ &lt;/thead>
+ &lt;tbody>
+ &lt;tr>
+ &lt;td>第 1 晚（12/14）&lt;/td>
+ &lt;td>00:07&lt;/td>
+ &lt;td>5 小時 5 分&lt;/td>
+ &lt;td>5&lt;/td>
+ &lt;td>05:46&lt;/td>
+ &lt;td>離 00:00 目標差 7 分鐘&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 2 晚（12/15）&lt;/td>
+ &lt;td>23:31&lt;/td>
+ &lt;td>約 4 小時 55 分&lt;/td>
+ &lt;td>1&lt;/td>
+ &lt;td>05:50&lt;/td>
+ &lt;td>紀錄只有未分類睡眠時長、無深睡/REM 明細，實際睡眠可能微修，結果篇以完整紀錄結算&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 3 晚（12/16）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 4 晚（12/17）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 5 晚（12/18）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 6 晚（12/19）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;tr>
+ &lt;td>第 7 晚（12/20）&lt;/td>
+ &lt;td>待記錄&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;td>&lt;/td>
+ &lt;/tr>
+ &lt;/tbody>
+&lt;/table>
+&lt;p>七天後（12/21）我把完整數字貼出來：平均睡多久、醒幾次、清醒程度有沒有變。如果沒進步，我也會照實寫，不挑好看的數字。&lt;/p></description></item></channel></rss>
