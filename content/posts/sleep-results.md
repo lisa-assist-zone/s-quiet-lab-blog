@@ -52,4 +52,4 @@ draft: false
 
 ---
 
-*同步發布：Facebook｜Instagram（發布後補連結）*
+*同步發布：[Facebook](https://www.facebook.com/Squietlab/posts/pfbid0atUNmr4vv8FcAxL5worJGzBTxr8BoMpG9ExXim7mvWBaJ8pmW6DNTm95m5hGRCgbl)｜[Instagram](https://www.instagram.com/p/DhQPSjsjrEy/) @Squietlab*
