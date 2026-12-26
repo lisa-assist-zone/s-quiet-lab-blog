@@ -9,7 +9,8 @@
 <meta property="og:description" content="國民健康署 2013 年估算，一頓吃到飽火鍋熱量可高達約 3900 大卡、鈉約 6600 毫克。先改三個選擇：選清湯、湯喝一小碗；蔬菜和豆腐先進場；醬料換辛香料、飲料選無糖。暖身可以，囤油不必。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://azure-crystal.com/posts/winter-hotpot/">
-
+<meta property="og:image" content="https://azure-crystal.com/images/cover-winter-hotpot.svg">
+<link rel="icon" href="/images/avatar.svg">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="S 的精緻務實實驗室" href="/index.xml">
 
@@ -32,14 +33,17 @@ src="https://www.facebook.com/tr?id=4690582444487915&ev=PageView&noscript=1"
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">S 的精緻務實實驗室</a>
-    <nav>
+  <div class="wrap header-in">
+    <a class="brand" href="/">
+      <img class="brand-avatar" src="/images/avatar.svg" alt="" width="44" height="44">
+      <span class="brand-text"><strong>S 的精緻務實實驗室</strong><small>買少一點，買好一點</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主導覽">
+      <a href="/">首頁</a>
+      <a href="/#axes">雙主軸</a>
       <a href="/posts/">文章</a>
-      <a href="/categories/">主題</a>
+      <a href="/#calculator">計算器</a>
       <a href="/about/">關於 S</a>
-      <a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">FB</a>
-      <a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">IG</a>
     </nav>
   </div>
 </header>
@@ -47,6 +51,7 @@ src="https://www.facebook.com/tr?id=4690582444487915&ev=PageView&noscript=1"
 <main>
 
 <article class="wrap article">
+  <p class="back-row"><a class="back-link" href="/posts/">← 回文章列表</a></p>
   <p class="meta">2026-12-23｜<a href="/categories/%E5%BB%9A%E6%88%BF%E8%88%87%E9%A4%90%E6%A1%8C/">廚房與餐桌</a></p>
   <h1>冬天吃火鍋，暖身不囤油：先改湯底、順序和醬料</h1>
   
@@ -86,9 +91,19 @@ src="https://www.facebook.com/tr?id=4690582444487915&ev=PageView&noscript=1"
   
   <p class="tags"><a href="/tags/%E7%81%AB%E9%8D%8B/">#火鍋</a> <a href="/tags/%E5%81%A5%E5%BA%B7%E9%A3%B2%E9%A3%9F/">#健康飲食</a> <a href="/tags/%E7%94%9F%E6%B4%BB%E5%AF%A6%E9%A9%97/">#生活實驗</a> <a href="/tags/%E8%B2%B7%E5%B0%91%E4%B8%80%E9%BB%9E%E8%B2%B7%E5%A5%BD%E4%B8%80%E9%BB%9E/">#買少一點買好一點</a> </p>
   
+  
+  <section class="question-box" aria-label="換你說說">
+    <h2>換你說說</h2>
+    <p>這篇的問題，歡迎到 Facebook / Instagram 留言分享你的經驗。</p>
+    <p class="hero-actions">
+      <a class="btn" href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">Facebook @Squietlab</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">Instagram @squietlab</a>
+    </p>
+  </section>
+  
   <nav class="pager">
     <a href="/posts/sleep-results/">← 七晚之後，先承認一件事：23:50 上床，睡不到 6.5 小時</a>
-    
+    <a href="/posts/sports-coin/">抽中 500 元運動幣後，我發現最難的不是運動 →</a>
   </nav>
 </article>
 
@@ -96,10 +111,20 @@ src="https://www.facebook.com/tr?id=4690582444487915&ev=PageView&noscript=1"
 <footer class="site-footer">
   <div class="wrap">
     <p class="slogan">買少一點，買好一點</p>
+    <p class="slogan-en" lang="en">Buy less, but better.</p>
     <p>不賣東西，只分享實測與避雷。健康內容為個人生活紀錄，非醫療建議。</p>
-    <p><a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">Facebook</a>｜<a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">Instagram</a>｜<a href="/index.xml">RSS</a></p>
+    <p class="footer-links"><a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">Facebook @Squietlab</a><a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">Instagram @squietlab</a><a href="/index.xml">RSS</a></p>
   </div>
 </footer>
 
+<nav class="bottom-nav" aria-label="手機導覽">
+  <a href="/" data-nav="home"><span aria-hidden="true">首</span>首頁</a>
+  <a href="/posts/" data-nav="posts"><span aria-hidden="true">文</span>文章</a>
+  <a href="/#calculator" data-nav="calc"><span aria-hidden="true">算</span>計算器</a>
+  <a href="/about/" data-nav="about"><span aria-hidden="true">S</span>關於</a>
+</nav>
+
+<button id="to-top" class="to-top" type="button" aria-label="回到頂部" hidden>↑</button>
+<script src="/js/site.js" defer></script>
 </body>
 </html>

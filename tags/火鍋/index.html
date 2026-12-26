@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>火鍋｜S 的精緻務實實驗室</title>
-<meta name="description" content="40&#43; 工程師，用做產品的標準過日子。只分享實測與避雷，不賣東西。">
+<meta name="description" content="不賣東西，只分享實測與避雷。買少一點，買好一點——把生活一項一項攤開來看，數字全公開。">
 <meta property="og:title" content="火鍋">
-<meta property="og:description" content="40&#43; 工程師，用做產品的標準過日子。只分享實測與避雷，不賣東西。">
+<meta property="og:description" content="不賣東西，只分享實測與避雷。買少一點，買好一點——把生活一項一項攤開來看，數字全公開。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://azure-crystal.com/tags/%E7%81%AB%E9%8D%8B/">
-
+<meta property="og:image" content="https://azure-crystal.com/images/fanpage-cover.svg">
+<link rel="icon" href="/images/avatar.svg">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="S 的精緻務實實驗室" href="/index.xml">
 
@@ -32,39 +33,63 @@ src="https://www.facebook.com/tr?id=4690582444487915&ev=PageView&noscript=1"
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">S 的精緻務實實驗室</a>
-    <nav>
+  <div class="wrap header-in">
+    <a class="brand" href="/">
+      <img class="brand-avatar" src="/images/avatar.svg" alt="" width="44" height="44">
+      <span class="brand-text"><strong>S 的精緻務實實驗室</strong><small>買少一點，買好一點</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主導覽">
+      <a href="/">首頁</a>
+      <a href="/#axes">雙主軸</a>
       <a href="/posts/">文章</a>
-      <a href="/categories/">主題</a>
+      <a href="/#calculator">計算器</a>
       <a href="/about/">關於 S</a>
-      <a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">FB</a>
-      <a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">IG</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-<section class="wrap">
+<section class="wrap list-page">
   <h1>火鍋</h1>
   
-  <article class="post-item">
+  <div class="card-grid" id="post-grid">
+  
+    <article class="post-card" data-category="廚房與餐桌" data-search="冬天吃火鍋，暖身不囤油：先改湯底、順序和醬料 國民健康署 2013 年估算，一頓吃到飽火鍋熱量可高達約 3900 大卡、鈉約 6600 毫克。先改三個選擇：選清湯、湯喝一小碗；蔬菜和豆腐先進場；醬料換辛香料、飲料選無糖。暖身可以，囤油不必。 廚房與餐桌 火鍋 健康飲食 生活實驗 買少一點買好一點">
+  <a class="card-media" href="/posts/winter-hotpot/" tabindex="-1" aria-hidden="true">
+    <img src="/images/cover-winter-hotpot.svg" alt="" loading="lazy">
+  </a>
+  <div class="card-body">
     <p class="meta">2026-12-23｜廚房與餐桌</p>
     <h3><a href="/posts/winter-hotpot/">冬天吃火鍋，暖身不囤油：先改湯底、順序和醬料</a></h3>
-    <p>國民健康署 2013 年估算，一頓吃到飽火鍋熱量可高達約 3900 大卡、鈉約 6600 毫克。先改三個選擇：選清湯、湯喝一小碗；蔬菜和豆腐先進場；醬料換辛香料、飲料選無糖。暖身可以，囤油不必。</p>
-  </article>
+    <p class="card-desc">國民健康署 2013 年估算，一頓吃到飽火鍋熱量可高達約 3900 大卡、鈉約 6600 毫克。先改三個選擇：選清湯、湯喝一小碗；蔬菜和豆腐先進場；醬料換辛香料、飲料選無糖。暖身可以，囤油不必。</p>
+    <a class="card-more" href="/posts/winter-hotpot/">閱讀全文 →</a>
+  </div>
+</article>
+
+    
   
+  </div>
 </section>
 
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <p class="slogan">買少一點，買好一點</p>
+    <p class="slogan-en" lang="en">Buy less, but better.</p>
     <p>不賣東西，只分享實測與避雷。健康內容為個人生活紀錄，非醫療建議。</p>
-    <p><a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">Facebook</a>｜<a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">Instagram</a>｜<a href="/index.xml">RSS</a></p>
+    <p class="footer-links"><a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">Facebook @Squietlab</a><a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">Instagram @squietlab</a><a href="/index.xml">RSS</a></p>
   </div>
 </footer>
 
+<nav class="bottom-nav" aria-label="手機導覽">
+  <a href="/" data-nav="home"><span aria-hidden="true">首</span>首頁</a>
+  <a href="/posts/" data-nav="posts"><span aria-hidden="true">文</span>文章</a>
+  <a href="/#calculator" data-nav="calc"><span aria-hidden="true">算</span>計算器</a>
+  <a href="/about/" data-nav="about"><span aria-hidden="true">S</span>關於</a>
+</nav>
+
+<button id="to-top" class="to-top" type="button" aria-label="回到頂部" hidden>↑</button>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
