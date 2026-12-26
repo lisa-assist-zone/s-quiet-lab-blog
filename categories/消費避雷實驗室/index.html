@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>消費避雷實驗室｜S 的精緻務實實驗室</title>
-<meta name="description" content="40&#43; 工程師，用做產品的標準過日子。只分享實測與避雷，不賣東西。">
+<meta name="description" content="不賣東西，只分享實測與避雷。買少一點，買好一點——把生活一項一項攤開來看，數字全公開。">
 <meta property="og:title" content="消費避雷實驗室">
-<meta property="og:description" content="40&#43; 工程師，用做產品的標準過日子。只分享實測與避雷，不賣東西。">
+<meta property="og:description" content="不賣東西，只分享實測與避雷。買少一點，買好一點——把生活一項一項攤開來看，數字全公開。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://azure-crystal.com/categories/%E6%B6%88%E8%B2%BB%E9%81%BF%E9%9B%B7%E5%AF%A6%E9%A9%97%E5%AE%A4/">
-
+<meta property="og:image" content="https://azure-crystal.com/images/fanpage-cover.svg">
+<link rel="icon" href="/images/avatar.svg">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="S 的精緻務實實驗室" href="/index.xml">
 
@@ -32,39 +33,63 @@ src="https://www.facebook.com/tr?id=4690582444487915&ev=PageView&noscript=1"
 </head>
 <body>
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">S 的精緻務實實驗室</a>
-    <nav>
+  <div class="wrap header-in">
+    <a class="brand" href="/">
+      <img class="brand-avatar" src="/images/avatar.svg" alt="" width="44" height="44">
+      <span class="brand-text"><strong>S 的精緻務實實驗室</strong><small>買少一點，買好一點</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主導覽">
+      <a href="/">首頁</a>
+      <a href="/#axes">雙主軸</a>
       <a href="/posts/">文章</a>
-      <a href="/categories/">主題</a>
+      <a href="/#calculator">計算器</a>
       <a href="/about/">關於 S</a>
-      <a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">FB</a>
-      <a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">IG</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-<section class="wrap">
+<section class="wrap list-page">
   <h1>消費避雷實驗室</h1>
   
-  <article class="post-item">
+  <div class="card-grid" id="post-grid">
+  
+    <article class="post-card" data-category="消費避雷實驗室" data-search="買東西之前，我先算「單次使用成本」 價格標籤會騙人，單次使用成本不會：價格除以預計使用次數。便宜的那雙鞋，其實貴了快五倍。 消費避雷實驗室 消費避雷 生活實驗 買少一點買好一點">
+  <a class="card-media" href="/posts/cost-per-use/" tabindex="-1" aria-hidden="true">
+    <img src="/images/cover-cost-per-use.svg" alt="" loading="lazy">
+  </a>
+  <div class="card-body">
     <p class="meta">2026-12-17｜消費避雷實驗室</p>
     <h3><a href="/posts/cost-per-use/">買東西之前，我先算「單次使用成本」</a></h3>
-    <p>價格標籤會騙人，單次使用成本不會：價格除以預計使用次數。便宜的那雙鞋，其實貴了快五倍。</p>
-  </article>
+    <p class="card-desc">價格標籤會騙人，單次使用成本不會：價格除以預計使用次數。便宜的那雙鞋，其實貴了快五倍。</p>
+    <a class="card-more" href="/posts/cost-per-use/">閱讀全文 →</a>
+  </div>
+</article>
+
+    
   
+  </div>
 </section>
 
 </main>
 <footer class="site-footer">
   <div class="wrap">
     <p class="slogan">買少一點，買好一點</p>
+    <p class="slogan-en" lang="en">Buy less, but better.</p>
     <p>不賣東西，只分享實測與避雷。健康內容為個人生活紀錄，非醫療建議。</p>
-    <p><a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">Facebook</a>｜<a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">Instagram</a>｜<a href="/index.xml">RSS</a></p>
+    <p class="footer-links"><a href="https://www.facebook.com/Squietlab" target="_blank" rel="noopener">Facebook @Squietlab</a><a href="https://www.instagram.com/squietlab/" target="_blank" rel="noopener">Instagram @squietlab</a><a href="/index.xml">RSS</a></p>
   </div>
 </footer>
 
+<nav class="bottom-nav" aria-label="手機導覽">
+  <a href="/" data-nav="home"><span aria-hidden="true">首</span>首頁</a>
+  <a href="/posts/" data-nav="posts"><span aria-hidden="true">文</span>文章</a>
+  <a href="/#calculator" data-nav="calc"><span aria-hidden="true">算</span>計算器</a>
+  <a href="/about/" data-nav="about"><span aria-hidden="true">S</span>關於</a>
+</nav>
+
+<button id="to-top" class="to-top" type="button" aria-label="回到頂部" hidden>↑</button>
+<script src="/js/site.js" defer></script>
 </body>
 </html>
