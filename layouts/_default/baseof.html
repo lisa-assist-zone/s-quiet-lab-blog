@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}｜{{ .Site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ .Site.Title }}｜{{ .Site.Params.slogan }}{{ else }}{{ .Title }}｜{{ .Site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:title" content="{{ .Title }}">
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
-{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ else }}<meta property="og:image" content="{{ .Site.Params.cover | absURL }}">{{ end }}
+<link rel="icon" href="{{ .Site.Params.avatar }}">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="/index.xml">
 <!-- Meta Pixel Code -->
@@ -36,5 +37,8 @@ src="https://www.facebook.com/tr?id=4690582444487915&ev=PageView&noscript=1"
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+{{ partial "bottom-nav.html" . }}
+<button id="to-top" class="to-top" type="button" aria-label="回到頂部" hidden>↑</button>
+<script src="/js/site.js" defer></script>
 </body>
 </html>

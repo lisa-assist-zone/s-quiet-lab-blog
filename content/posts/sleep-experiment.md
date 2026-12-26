@@ -4,7 +4,8 @@ date: 2026-12-16
 categories: ["睡眠與臥室"]
 tags: ["睡眠實驗", "生活實驗", "買少一點買好一點"]
 description: "平日只睡五小時出頭已經很久了。從 12/14 晚開始提早上床、連續記錄七天，數字全公開，結果篇已發布。文內揭露：實驗期間同時每晚吃甘胺酸鎂，與基線相比是兩個變數。"
-image: "/images/sleep-baseline-chart.svg"
+image: "/images/cover-sleep-experiment.svg"
+cover_in_article: true
 draft: false
 ---
 

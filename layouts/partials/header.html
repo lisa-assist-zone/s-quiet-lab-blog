@@ -1,12 +1,15 @@
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/">S 的精緻務實實驗室</a>
-    <nav>
+  <div class="wrap header-in">
+    <a class="brand" href="/">
+      <img class="brand-avatar" src="{{ .Site.Params.avatar }}" alt="" width="44" height="44">
+      <span class="brand-text"><strong>S 的精緻務實實驗室</strong><small>買少一點，買好一點</small></span>
+    </a>
+    <nav class="top-nav" aria-label="主導覽">
+      <a href="/">首頁</a>
+      <a href="/#axes">雙主軸</a>
       <a href="/posts/">文章</a>
-      <a href="/categories/">主題</a>
+      <a href="/#calculator">計算器</a>
       <a href="/about/">關於 S</a>
-      <a href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener">FB</a>
-      <a href="{{ .Site.Params.instagram }}" target="_blank" rel="noopener">IG</a>
     </nav>
   </div>
 </header>

@@ -1,41 +1,113 @@
 {{ define "main" }}
 <section class="hero wrap">
-  <p class="kicker">Buy less, but better</p>
-  <h1>買少一點，買好一點</h1>
-  <p class="lede">我是 S，40 多歲的工程師，用做產品的標準過日子。這裡把實測的數字公開：先量測，再一次只改一個變數。</p>
+  <div class="hero-text">
+    <p class="kicker">S 的精緻務實實驗室</p>
+    <h1>買少一點，買好一點</h1>
+    <p class="motto-en" lang="en">Buy less, but better.</p>
+    <p class="lede">不賣東西，只分享實測與避雷。把生活一項一項攤開來看：先看清楚問題，再一次改一件事，數字全公開。</p>
+    <p class="hero-actions">
+      <a class="btn" href="#axes">先看雙主軸</a>
+      <a class="btn btn-ghost" href="#latest">最新文章</a>
+    </p>
+  </div>
+  <figure class="hero-media">
+    <img src="{{ .Site.Params.cover }}" alt="粉專封面：安靜的客廳，買少一點，買好一點" width="1200" height="676">
+    <figcaption>粉專封面</figcaption>
+  </figure>
 </section>
 
-<section class="wrap">
-  <div class="experiment-card">
-    <p class="kicker">進行中｜睡眠與臥室</p>
-    <h2>七天睡眠實驗：只改上床時間</h2>
-    <p>基線四晚平均實際睡眠約 5 小時 30 分，目標 6.5 小時。12/14 晚開始記錄，12/21 公布完整結果，沒進步也照實寫。</p>
-    <div class="progress"><div class="bar" style="width:29%"></div></div>
-    <p class="progress-label">已記錄 2 / 7 晚</p>
-    <p><a class="btn" href="/posts/sleep-experiment/">看實驗紀錄</a></p>
+<section class="wrap" id="axes">
+  <p class="kicker">前三個月・雙主軸</p>
+  <h2 class="section-title">先把兩件事做深</h2>
+  <div class="axes">
+    <article class="axis-card">
+      <img src="/images/cover-sleep-results.svg" alt="七天睡眠實驗結算圖" loading="lazy">
+      <div>
+        <p class="meta">主軸一</p>
+        <h3>睡眠與臥室</h3>
+        <p>平日只睡五小時出頭，問題先看清楚：提早上床七天，數字全公開，沒達標也照實寫。</p>
+        <a class="card-more" href="/posts/sleep-results/">看七天結算 →</a>
+      </div>
+    </article>
+    <article class="axis-card">
+      <img src="/images/cover-cost-per-use.svg" alt="單次使用成本公式圖卡" loading="lazy">
+      <div>
+        <p class="meta">主軸二</p>
+        <h3>消費避雷・單次成本</h3>
+        <p>價格標籤會騙人，單次使用成本不會。買之前先算：價格 ÷ 預計使用次數。</p>
+        <a class="card-more" href="#calculator">用計算器算算看 →</a>
+      </div>
+    </article>
   </div>
 </section>
 
 <section class="wrap">
-  <h2 class="section-title">最新文章</h2>
-  {{ range first 6 (where .Site.RegularPages "Section" "posts") }}
-  <article class="post-item">
-    <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .Params.categories }}｜{{ index . 0 }}{{ end }}</p>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <p>{{ .Description }}</p>
-  </article>
-  {{ end }}
+  <div class="settle-card">
+    <div class="settle-text">
+      <p class="kicker">信任證明・數字全公開</p>
+      <h2>七天睡眠實驗，結算</h2>
+      <p><strong>已結算・結果篇已發布。沒有達標，也照實寫。</strong></p>
+      <p>誠實註記：實驗期間同時每晚吃甘胺酸鎂（元素鎂 200mg），與基線相比是兩個變數，不能把變化全算在任一項頭上。第 7 晚無階段明細、只有約 2 小時 47 分，不與有明細的夜晚直接比較。</p>
+      <p><a class="btn" href="/posts/sleep-results/">讀完整結算</a></p>
+    </div>
+    <div class="settle-nums">
+      <div><strong>約 5 小時 30 分</strong><span>基準四晚平均實際睡眠</span></div>
+      <div><strong>約 4 次</strong><span>基準夜醒</span></div>
+      <div><strong>4 小時 58 分</strong><span>五個有明細晚平均</span></div>
+      <div><strong>23:50</strong><span>保留收尾・05:50 起床</span></div>
+    </div>
+  </div>
 </section>
 
-<section class="wrap">
-  <h2 class="section-title">六大主題</h2>
-  <ul class="topics">
-    <li><a href="/categories/睡眠與臥室/">睡眠與臥室</a></li>
-    <li><a href="/categories/消費避雷實驗室/">消費避雷實驗室</a></li>
-    <li><a href="/categories/廚房與餐桌/">廚房與餐桌</a></li>
-    <li><a href="/categories/收納與家事系統/">收納與家事系統</a></li>
-    <li><a href="/categories/家人的健康投資/">家人的健康投資</a></li>
-    <li><a href="/categories/me-time/">Me Time</a></li>
-  </ul>
+<section class="wrap" id="latest">
+  <h2 class="section-title">最新文章</h2>
+  <p class="section-note">封面為粉專實際發布圖；文章以本站全文為正式來源。</p>
+  {{ partial "filter-bar.html" . }}
+  <div class="card-grid" id="post-grid">
+    {{ range where .Site.RegularPages "Section" "posts" }}
+    {{ partial "post-card.html" . }}
+    {{ end }}
+  </div>
+</section>
+
+<section class="wrap" id="calculator">
+  <p class="kicker">消費避雷・工具</p>
+  <h2 class="section-title">單次使用成本計算器</h2>
+  <p class="formula">單次使用成本 ＝ 價格 ÷ 預計使用次數</p>
+  <p class="section-note">示範數字：3,000 元約 300 次、單次 10 元；1,200 元約 25 次、單次 48 元。便宜的那個，其實貴了快五倍。這是示範算法，不是實測；換成你自己的數字。</p>
+  {{ partial "cost-calc.html" . }}
+  <p><a class="card-more" href="/posts/cost-per-use/">讀完整說明：買東西之前，我先算單次使用成本 →</a></p>
+</section>
+
+<section class="wrap" id="about">
+  <p class="kicker">關於 S</p>
+  <h2 class="section-title">凌晨一點，廚房還留著一盞燈</h2>
+  <div class="about-grid">
+    <article class="about-card">
+      <img class="about-avatar" src="{{ .Site.Params.avatar }}" alt="S 的粉專頭像" width="320" height="320" loading="lazy">
+      <p>我是 S，40 多歲。日子不是只能將就——將就，通常只是因為還沒有把問題看清楚。</p>
+      <p>從睡眠開始，一項一項攤開來看，數字全公開；沒有效，也會寫出來。</p>
+      <blockquote class="motto-box">買少一點，買好一點<br><span lang="en">Buy less, but better.</span></blockquote>
+      <p><a class="card-more" href="/about/">讀關於 S 全文 →</a></p>
+    </article>
+    <article class="about-card">
+      <h3>四個承諾</h3>
+      <p class="meta">這個實驗室的規矩</p>
+      <ol class="promises">
+        <li><strong>不賣東西</strong><span>只分享實測與避雷，不埋銷售伏筆。</span></li>
+        <li><strong>數字全公開</strong><span>附實際試過的數字或方法，證據強弱照實說。</span></li>
+        <li><strong>不背書特定產品</strong><span>算方法與成本，不替任何產品背書。</span></li>
+        <li><strong>健康只談生活習慣</strong><span>不談療效；個人紀錄，非醫療建議。</span></li>
+      </ol>
+    </article>
+  </div>
+  <div class="follow-card">
+    <h3>追蹤 S 的精緻務實實驗室</h3>
+    <p>新文章同步發布在 Facebook 與 Instagram，完整版在本站。</p>
+    <p class="hero-actions">
+      <a class="btn" href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener">Facebook @Squietlab</a>
+      <a class="btn btn-ghost" href="{{ .Site.Params.instagram }}" target="_blank" rel="noopener">Instagram @squietlab</a>
+    </p>
+  </div>
 </section>
 {{ end }}

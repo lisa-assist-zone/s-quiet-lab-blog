@@ -1,0 +1,14 @@
+{{/* 分類由文章 front matter 自動產生；新增文章不需改這裡 */}}
+<div class="filter-bar">
+  <div class="chips" role="group" aria-label="文章分類篩選">
+    <button type="button" class="chip is-active" data-filter="">全部</button>
+    {{ range $name, $tax := .Site.Taxonomies.categories }}
+    <button type="button" class="chip" data-filter="{{ $name }}">{{ $name }}</button>
+    {{ end }}
+  </div>
+  <label class="search-box">
+    <span class="sr-only">搜尋文章</span>
+    <input type="search" id="post-search" placeholder="搜尋文章標題或關鍵字" autocomplete="off">
+  </label>
+  <p class="empty-state" id="filter-empty" hidden>這個分類或關鍵字下還沒有文章，換一個試試。</p>
+</div>

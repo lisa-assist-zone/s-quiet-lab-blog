@@ -1,12 +1,12 @@
 {{ define "main" }}
-<section class="wrap">
+<section class="wrap list-page">
   <h1>{{ .Title }}</h1>
+  {{ if eq .Section "posts" }}{{ partial "filter-bar.html" . }}{{ end }}
+  <div class="card-grid" id="post-grid">
   {{ range .Pages }}
-  <article class="post-item">
-    <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .Params.categories }}｜{{ index . 0 }}{{ end }}</p>
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-    <p>{{ .Description }}</p>
-  </article>
+    {{ if eq .Section "posts" }}{{ partial "post-card.html" . }}
+    {{ else }}<article class="post-card"><div class="card-body"><p class="meta">{{ .Date.Format "2006-01-02" }}</p><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p class="card-desc">{{ .Description }}</p></div></article>{{ end }}
   {{ end }}
+  </div>
 </section>
 {{ end }}

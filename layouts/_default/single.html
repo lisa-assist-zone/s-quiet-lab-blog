@@ -1,13 +1,24 @@
 {{ define "main" }}
 <article class="wrap article">
+  <p class="back-row"><a class="back-link" href="/posts/">← 回文章列表</a></p>
   <p class="meta">{{ .Date.Format "2006-01-02" }}{{ with .Params.categories }}｜{{ range . }}<a href="{{ "/categories/" | relURL }}{{ . | urlize }}/">{{ . }}</a>{{ end }}{{ end }}</p>
   <h1>{{ .Title }}</h1>
-  {{ with .Params.image }}<img class="hero-img" src="{{ . }}" alt="">{{ end }}
+  {{ if .Params.cover_in_article }}{{ with .Params.image }}<img class="hero-img" src="{{ . }}" alt="{{ $.Title }}封面圖">{{ end }}{{ end }}
   <div class="content">
   {{ .Content }}
   </div>
   {{ with .Params.tags }}
   <p class="tags">{{ range . }}<a href="{{ "/tags/" | relURL }}{{ . | urlize }}/">#{{ . }}</a> {{ end }}</p>
+  {{ end }}
+  {{ if eq .Section "posts" }}
+  <section class="question-box" aria-label="換你說說">
+    <h2>換你說說</h2>
+    {{ with .Params.question }}<p>{{ . }}</p>{{ else }}<p>這篇的問題，歡迎到 Facebook / Instagram 留言分享你的經驗。</p>{{ end }}
+    <p class="hero-actions">
+      <a class="btn" href="{{ .Site.Params.facebook }}" target="_blank" rel="noopener">Facebook @Squietlab</a>
+      <a class="btn btn-ghost" href="{{ .Site.Params.instagram }}" target="_blank" rel="noopener">Instagram @squietlab</a>
+    </p>
+  </section>
   {{ end }}
   <nav class="pager">
     {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}

@@ -7,9 +7,12 @@ buildFuture = false
 
 [params]
   slogan = "買少一點，買好一點"
-  description = "40+ 工程師，用做產品的標準過日子。只分享實測與避雷，不賣東西。"
+  slogan_en = "Buy less, but better."
+  description = "不賣東西，只分享實測與避雷。買少一點，買好一點——把生活一項一項攤開來看，數字全公開。"
   facebook = "https://www.facebook.com/Squietlab"
   instagram = "https://www.instagram.com/squietlab/"
+  cover = "/images/fanpage-cover.svg"
+  avatar = "/images/avatar.svg"
 
 [taxonomies]
   category = "categories"
@@ -19,5 +22,5 @@ buildFuture = false
   unsafe = true
 
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "JSON"]
   section = ["HTML", "RSS"]
