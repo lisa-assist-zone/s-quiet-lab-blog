@@ -9,7 +9,12 @@
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
-{{ with .Params.image }}<meta property="og:image" content="{{ . | absURL }}">{{ else }}<meta property="og:image" content="{{ .Site.Params.cover | absURL }}">{{ end }}
+{{ $ogImage := .Params.image | default .Site.Params.cover }}
+{{ if hasPrefix $ogImage "http" }}<meta property="og:image" content="{{ $ogImage }}">
+<meta name="twitter:image" content="{{ $ogImage }}">{{ else }}{{ $ogJpg := printf "https://images.weserv.nl/?url=azure-crystal.com%s&output=jpg&w=1200" $ogImage }}<meta property="og:image" content="{{ $ogJpg }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $ogJpg }}">{{ end }}
 <link rel="icon" href="{{ .Site.Params.avatar }}">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="/index.xml">
